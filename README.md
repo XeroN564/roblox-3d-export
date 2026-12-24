@@ -18,6 +18,16 @@ blender -b --python-exit-code 1 model.blend -P roblox_export.py -- model.glb
 
 Then in Roblox Studio, open the **3D Importer** and pick `model.glb`. Check the size in the preview before importing.
 
+## Fix suggestions from Grok (optional)
+
+Add `--grok` and, if the model has problems, the script asks Grok how to fix them in Blender and prints the answer.
+
+```bash
+blender -b --python-exit-code 1 model.blend -P roblox_export.py -- model.glb --grok
+```
+
+This needs an [xAI API key](https://console.x.ai) in the `XAI_API_KEY` environment variable, and xAI charges for usage. Only the problem list is sent, which includes your object names. The model itself is never sent. Without `--grok`, nothing leaves your computer.
+
 ## Test
 
 ```bash
@@ -30,4 +40,4 @@ Made for static models: props, weapons, buildings. Rigs and animations are not c
 
 ## Türkçe
 
-Blender modelini Roblox sınırlarına göre kontrol eder (mesh başına 20.000 üçgen, UV haritası), sorun yoksa GLB olarak dışa aktarır. Sorun varsa dosya yazmaz ve nedenini söyler.
+Blender modelini Roblox sınırlarına göre kontrol eder (mesh başına 20.000 üçgen, UV haritası), sorun yoksa GLB olarak dışa aktarır. Sorun varsa dosya yazmaz ve nedenini söyler. `--grok` eklersen sorunların nasıl düzeltileceğini Grok'a sorar (xAI API anahtarı gerekir, ücretlidir).
